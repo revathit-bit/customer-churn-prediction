@@ -1,0 +1,65 @@
+Customer Churn Prediction – Final Project Report
+1. Problem Statement
+
+The objective of this project is to develop a machine learning model that predicts whether a telecommunications customer is likely to leave the company (customer churn). The model helps businesses identify customers at risk of leaving and take preventive retention measures.
+
+2. Dataset
+
+The project uses the IBM Telco Customer Churn dataset.
+
+Total records: 7,043 customers
+Original features: Customer demographic, account, billing and service information
+Target variable: Churn (Yes/No)
+Training records: 5,634
+Testing records: 1,409
+
+Data preprocessing included handling missing values, converting TotalCharges into numeric format, scaling numerical features and encoding categorical features.
+
+Five additional features were engineered: TenureGroup, SpendPerTenure, ServiceCount, AnnualizedSpend and HighMonthlyCharge.
+
+3. Methodology
+
+Three machine learning algorithms were compared:
+
+Logistic Regression
+Random Forest
+XGBoost
+
+Stratified 5-fold cross-validation was used for model comparison. Hyperparameter tuning was performed using RandomizedSearchCV on the top two models.
+
+Logistic Regression was selected based on its highest cross-validation ROC-AUC score of 0.845871.
+
+The selected model was trained on the training dataset and evaluated on the held-out test dataset.
+
+4. Results
+
+Final model: Logistic Regression
+
+Evaluation Metric	Result
+ROC-AUC	0.8414
+F1-score	0.6108
+Confusion Matrix
+	Predicted No Churn	Predicted Churn
+Actual No Churn	738	297
+Actual Churn	79	295
+
+The model correctly identified 295 customers who churned and 738 customers who did not churn.
+
+The ROC-AUC score of 0.8414 indicates good ability to distinguish between customers who churn and those who do not.
+
+5. Limitations
+The dataset may not represent all telecommunications customers.
+Class imbalance can affect prediction performance.
+Some churn predictions may be incorrect.
+Customer behaviour can change over time.
+Model predictions do not guarantee actual customer behaviour.
+6. Recommendations
+Use the model to identify customers at risk of churn.
+Prioritize high-risk customers for retention campaigns.
+Offer personalized discounts and improved customer support.
+Collect updated customer data regularly.
+Monitor model performance and retrain when necessary.
+Evaluate prediction fairness and probability calibration before business deployment.
+Conclusion
+
+The project successfully developed a customer churn prediction model using Logistic Regression. The final model achieved a ROC-AUC of 0.8414 and an F1-score of 0.6108 on the held-out test dataset. The model can support customer retention strategies by helping businesses identify customers who may be likely to leave.
